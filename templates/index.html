@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini AI Chatbot</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="chat-container">
+
+    <!-- Header -->
+
+    <div class="header">
+
+        <div class="header-left">
+            <div class="logo">🤖</div>
+
+            <div>
+                <h2>Gemini AI Chatbot</h2>
+                <p>Powered by Google Gemini</p>
+            </div>
+
+        </div>
+
+        <a href="/clear" class="clear-btn">Clear Chat</a>
+
+    </div>
+
+    <!-- Chat -->
+
+    <div class="chat-box" id="chatBox">
+
+        {% if chats|length == 0 %}
+
+        <div class="welcome">
+
+            <h2>👋 Welcome Mukila</h2>
+
+            <p>Start chatting with Gemini AI.</p>
+
+        </div>
+
+        {% endif %}
+
+        {% for chat in chats %}
+
+        <!-- User -->
+
+        <div class="user-row">
+
+            <div class="user-message">
+
+                {{ chat.user }}
+
+            </div>
+
+        </div>
+
+        <!-- Bot -->
+
+        <div class="bot-row">
+
+            <div class="bot-message">
+
+                {{ chat.bot }}
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- Loading -->
+
+    <div id="loading" class="loading">
+
+        <div class="bot-row">
+
+            <div class="bot-message">
+
+                Gemini is typing...
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Input -->
+
+    <form method="POST" id="chatForm" class="input-area">
+
+        <input
+            type="text"
+            id="message"
+            name="message"
+            placeholder="Type your message..."
+            autocomplete="off"
+            required>
+
+        <button id="sendBtn">
+
+            ➤
+
+        </button>
+
+    </form>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
